@@ -91,6 +91,40 @@ footer .script{font-size:clamp(60px,17vw,96px);margin-top:0}
 .petal{position:absolute;top:-24px;width:12px;height:10px;border-radius:150% 0 150% 0;background:linear-gradient(135deg,#fbd3dd,#ee9fb6);opacity:.75;animation:fall var(--t) linear var(--delay) infinite}
 @keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),1150px) rotate(var(--r))}}
 }
+
+/* ---------- Formulario de asistencia ---------- */
+.rsvp-card{position:relative;max-width:460px;margin:0 auto 18px;padding:30px 24px 26px;border:1.5px solid #9b6676;background:#fffaf7;text-align:left;overflow:hidden}
+.rsvp-card:after{content:"";position:absolute;inset:6px;border:1px solid #e3c7cc;pointer-events:none}
+.rsvp-card .notch{z-index:2}
+.field{position:relative;z-index:1;margin:0 0 22px}
+.field>label,.field>.lbl{display:block;font:400 30px/1 "Great Vibes",cursive;color:#b4687e;text-shadow:1px 1px 0 #6f3b4b;margin:0 0 8px}
+.field input[type=text],.field textarea{width:100%;border:0;border-bottom:1.5px solid #c9a3ad;background:transparent;padding:8px 2px;font:italic 500 18px "Playfair Display",Georgia,serif;color:#6f3b4b;outline:none;border-radius:0;transition:border-color .25s}
+.field textarea{resize:vertical;min-height:70px;line-height:1.4}
+.field input::placeholder,.field textarea::placeholder{color:#b89aa2;opacity:1}
+.field input:focus,.field textarea:focus{border-bottom-color:#814d5d}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices label{display:block;text-align:center;padding:12px 6px;border:1.5px solid #b05876;border-radius:30px;font:italic 700 14px "Playfair Display",Georgia,serif;color:#8f475f;cursor:pointer;transition:background .25s,color .25s,transform .2s;user-select:none}
+.choices input:checked+label{background:var(--pink);color:#fff;box-shadow:0 5px 12px #8f475f40}
+.choices input:focus-visible+label{outline:3px solid var(--wine);outline-offset:2px}
+.stepper{display:flex;align-items:center;gap:18px}
+.stepper button{width:42px;height:42px;border-radius:50%;border:1.5px solid #b05876;background:#fff;color:#8f475f;font:600 22px/1 "Playfair Display",Georgia,serif;cursor:pointer}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper output{min-width:34px;text-align:center;font:600 30px "Playfair Display",Georgia,serif;color:#6f3b4b}
+.stepper small{font:italic 500 15px "Playfair Display",Georgia,serif;color:var(--ink)}
+.field.hide{display:none}
+.err{display:none;margin:6px 0 0;font:italic 600 14px "Playfair Display",Georgia,serif;color:#a3264b}
+.field.invalid .err{display:block}.field.invalid input{border-bottom-color:#a3264b}
+.rsvp-card .send{position:relative;z-index:1;width:100%;justify-content:center;margin:4px 0 0}
+.send[disabled]{opacity:.7;cursor:wait}
+.thanks{display:none;text-align:center;position:relative;z-index:1;padding:10px 0}
+.thanks .big{font:400 48px/1.1 "Great Vibes",cursive;color:#b4687e;text-shadow:1.5px 1.5px 0 #6f3b4b;margin:0 0 10px}
+.thanks p{font:italic 500 18px/1.5 "Playfair Display",Georgia,serif;color:var(--ink);margin:0 0 6px}
+.rsvp-card.done form{display:none}.rsvp-card.done .thanks{display:block;animation:pop-in .6s cubic-bezier(.2,.8,.2,1.2)}
+@keyframes pop-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.alt{font:italic 500 16px "Playfair Display",Georgia,serif;color:var(--ink);margin:16px 0 4px}
+.btn.ghost{background:transparent;color:#8f475f;border:1.5px solid #b05876;box-shadow:none;font-size:13px;padding:10px 20px}
+.btn.ghost svg path{stroke:#8f475f}.btn.ghost svg path[fill="#fff"]{fill:#8f475f}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="petalShine" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".55" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -139,7 +173,18 @@ footer .script{font-size:clamp(60px,17vw,96px);margin-top:0}
 </div>
 <a class="btn" id="calBtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Graduaci%C3%B3n%20de%20Ximena%20Medina%20Mobo%20%F0%9F%8E%93&amp;dates=20261216T210000Z/20261217T070000Z&amp;details=Promoci%C3%B3n%202026%20%C2%B7%20Unidad%20Educativa%2013%20de%20Abril.%0AC%C3%B3mo%20llegar%3A%20https%3A//maps.app.goo.gl/FivrfvVjLdRzfM5J9%0AInvitaci%C3%B3n%3A%20https%3A//graduacion-ximena-medina.vercel.app/&amp;location=Sal%C3%B3n%20de%20Eventos%20Carola" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 15l2.2 2.2 4.8-4.8"/></svg>Agregar al calendario</a><p class="cal-alt"><a href="assets/graduacion-ximena.ics" download>¿Usas otro calendario? Descarga el evento aquí</a></p>
 </div></section>
-<section id="asistencia"><div class="wrap"><h2>Asistencia</h2><p class="rsvp">Agradezco confirmar tu asistencia<br>hasta el <b>13 de diciembre</b></p><a class="btn" id="rsvpBtn" href="https://wa.me/59178659586?text=%C2%A1Hola%2C%20Ximena%21%20%F0%9F%8E%93%E2%9C%A8%0AConfirmo%20con%20mucha%20alegr%C3%ADa%20mi%20asistencia%20a%20tu%20graduaci%C3%B3n.%20%C2%A1All%C3%AD%20estar%C3%A9%20para%20celebrar%20contigo%21%20%F0%9F%A5%82%F0%9F%92%96" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="1.8" d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8z"/><path fill="#fff" d="M8.6 7.4c.3-.3.8-.3 1 .1l1 2c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l2 1c.4.2.4.7.1 1l-.8.8c-.6.6-1.6.7-2.4.3a9.3 9.3 0 0 1-4.6-4.6c-.4-.8-.3-1.8.3-2.4z"/></svg>Confirmar aquí</a></div><svg class="branch left bottom" viewBox="0 0 120 300" aria-hidden="true"><use href="#branch"/></svg><svg class="branch right bottom" viewBox="0 0 120 300" aria-hidden="true"><use href="#branch"/></svg></section>
+<section id="asistencia"><div class="wrap"><h2>Asistencia</h2><p class="rsvp">Agradezco confirmar tu asistencia<br>hasta el <b>13 de diciembre</b></p>
+<div class="rsvp-card" id="rsvpCard"><span class="notch tl"></span><span class="notch tr"></span><span class="notch bl"></span><span class="notch br"></span>
+<form id="rsvpForm" novalidate>
+<div class="field" id="fName"><label for="rName">Tu nombre</label><input type="text" id="rName" name="nombre" autocomplete="name" placeholder="Nombre y apellido" maxlength="80" required><p class="err">Por favor escribe tu nombre</p></div>
+<div class="field"><span class="lbl" id="lblGo">¿Asistirás?</span><div class="choices" role="radiogroup" aria-labelledby="lblGo"><input type="radio" name="asiste" id="goYes" value="Sí" checked><label for="goYes">¡Sí, ahí estaré! 🎉</label><input type="radio" name="asiste" id="goNo" value="No"><label for="goNo">No podré ir 😢</label></div></div>
+<div class="field" id="fPeople"><span class="lbl" id="lblPeople">¿Cuántas personas?</span><div class="stepper" aria-labelledby="lblPeople"><button type="button" id="minus" aria-label="Menos personas">−</button><output id="people" aria-live="polite">1</output><button type="button" id="plus" aria-label="Más personas">+</button><small id="peopleTxt">persona</small></div></div>
+<div class="field"><label for="rMsg">Un mensaje para Ximena</label><textarea id="rMsg" name="mensaje" maxlength="400" placeholder="Opcional 💌"></textarea></div>
+<button class="btn send" type="submit" id="sendBtn">Enviar confirmación</button><p class="err" id="sendErr" role="alert" style="text-align:center">No se pudo enviar. Revisa tu conexión o confírmame por WhatsApp.</p>
+</form>
+<div class="thanks" role="status"><div class="big" id="thanksTitle">¡Gracias!</div><p id="thanksTxt">Tu confirmación fue registrada.</p></div>
+</div>
+<p class="alt">¿Prefieres escribirme directamente?</p><a class="btn ghost" id="rsvpBtn" href="https://wa.me/59178659586?text=%C2%A1Hola%2C%20Ximena%21%20%F0%9F%8E%93%E2%9C%A8%0AConfirmo%20con%20mucha%20alegr%C3%ADa%20mi%20asistencia%20a%20tu%20graduaci%C3%B3n.%20%C2%A1All%C3%AD%20estar%C3%A9%20para%20celebrar%20contigo%21%20%F0%9F%A5%82%F0%9F%92%96" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="1.8" d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8z"/><path fill="#fff" d="M8.6 7.4c.3-.3.8-.3 1 .1l1 2c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l2 1c.4.2.4.7.1 1l-.8.8c-.6.6-1.6.7-2.4.3a9.3 9.3 0 0 1-4.6-4.6c-.4-.8-.3-1.8.3-2.4z"/></svg>Confirmar por WhatsApp</a></div><svg class="branch left bottom" viewBox="0 0 120 300" aria-hidden="true"><use href="#branch"/></svg><svg class="branch right bottom" viewBox="0 0 120 300" aria-hidden="true"><use href="#branch"/></svg></section>
 <footer><div class="wrap"><div class="script">¡Te espero!</div><div class="promo">XIMENA · PROMOCIÓN 2026</div></div></footer>
 <audio id="bgMusic" loop preload="auto"><source src="assets/cancion.m4a" type="audio/mp4"></audio>
 <script>
@@ -189,6 +234,30 @@ if(!calm){
     box.appendChild(pe)}
   document.querySelector('.hero').prepend(box);
 }
+
+/* ---------- Formulario de asistencia ----------
+   SHEETS_URL: dirección de la app web de Google Apps Script que guarda en Google Sheets.
+   Mientras esté vacía, el formulario funciona en modo de prueba (no guarda nada). */
+const SHEETS_URL='';
+(()=>{const f=document.getElementById('rsvpForm'),card=document.getElementById('rsvpCard'),name=document.getElementById('rName'),
+ out=document.getElementById('people'),minus=document.getElementById('minus'),plus=document.getElementById('plus'),txt=document.getElementById('peopleTxt'),
+ fPeople=document.getElementById('fPeople'),send=document.getElementById('sendBtn');let n=1;
+ const paint=()=>{out.textContent=n;txt.textContent=n===1?'persona':'personas';minus.disabled=n<=1;plus.disabled=n>=10};paint();
+ minus.onclick=()=>{if(n>1){n--;paint()}};plus.onclick=()=>{if(n<10){n++;paint()}};
+ f.asiste.forEach(r=>r.addEventListener('change',()=>fPeople.classList.toggle('hide',f.asiste.value==='No')));
+ name.addEventListener('input',()=>document.getElementById('fName').classList.remove('invalid'));
+ f.addEventListener('submit',async e=>{e.preventDefault();
+  const nombre=name.value.trim();if(!nombre){document.getElementById('fName').classList.add('invalid');name.focus();return}
+  const yes=f.asiste.value==='Sí',data={nombre,asiste:f.asiste.value,personas:yes?n:0,mensaje:f.mensaje.value.trim()};
+  send.disabled=true;send.textContent='Enviando…';document.getElementById('sendErr').style.display='none';
+  try{ if(SHEETS_URL){await fetch(SHEETS_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)})} else {await new Promise(r=>setTimeout(r,700))}
+   const first=nombre.split(' ')[0];
+   document.getElementById('thanksTitle').textContent=yes?`¡Gracias, ${first}!`:`Gracias, ${first}`;
+   document.getElementById('thanksTxt').textContent=yes?(n===1?'Tu asistencia quedó confirmada. ¡Nos vemos el 16 de diciembre! 💖':`Confirmaste ${n} personas. ¡Nos vemos el 16 de diciembre! 💖`):'Gracias por avisarme. ¡Te voy a extrañar! 💖';
+   card.classList.add('done')}
+  catch(err){send.disabled=false;send.textContent='Enviar confirmación';document.getElementById('sendErr').style.display='block'}
+ });
+})();
 const end=new Date('2026-12-16T17:00:00-04:00').getTime();
 const timer=setInterval(tick,1000);
 function tick(){let t=Math.max(0,end-Date.now());if(!t){clearInterval(timer);document.getElementById('countTitle').textContent=Date.now()-end<864e5?'¡Hoy es el gran día!':'¡Lo logramos!';document.getElementById('count').innerHTML='<p class="message" style="margin:0">Gracias por acompañarme en este momento tan especial 🎓✨</p>';return}let v={days:Math.floor(t/86400000),hours:Math.floor(t%86400000/3600000),mins:Math.floor(t%3600000/60000),secs:Math.floor(t%60000/1000)};Object.entries(v).forEach(([k,n])=>{const el=document.getElementById(k),t=String(n).padStart(2,'0');if(el.textContent!==t){el.textContent=t;if(!calm&&el.textContent.length){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}})}tick();
