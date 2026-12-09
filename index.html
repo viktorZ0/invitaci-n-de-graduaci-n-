@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8f2"><title>Mi graduación · Ximena Medina Mobo</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8f2"><title>Mi graduación · Ximena Medina Mobo</title>
 <meta name="description" content="Te invito a celebrar mi graduación · Promoción 2026 · 16 de diciembre, 5:00 p. m., Salón de Eventos Carola. Confirma tu asistencia hasta el 13 de diciembre.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_BO"><meta property="og:url" content="https://viktorz0.github.io/invitaci-n-de-graduaci-n-/">
 <meta property="og:title" content="🎓 Mi graduación · Ximena Medina Mobo"><meta property="og:description" content="Promoción 2026 · 16 de diciembre, 5:00 p. m. Confirma tu asistencia hasta el 13 de diciembre.">
@@ -63,6 +63,33 @@ h2{font-family:"Great Vibes",cursive;font-size:clamp(44px,11vw,62px);font-weight
 footer{padding:55px 20px;background:#f7e5e5}
 .cal-alt{margin:2px 0 10px;font-size:15px}.cal-alt a{color:var(--wine)}
 @media(max-width:560px){section{padding:58px 16px}.branch{width:84px}.branch.left{left:-26px}.branch.right{right:-26px}.hero{padding-top:130px}.gallery{grid-template-columns:1fr}.gallery img{height:auto;max-height:340px}.date-card{gap:22px}.calendar{padding:20px 26px}.seal{width:54px;top:-22px;right:-22px}.ticket{padding:22px 8px;gap:8px}.ticket .label{font-size:32px}.ticket .val{font-size:13.5px}.ticket .sub{font-size:13px}.ticket .btn{font-size:10.5px;padding:9px 12px;gap:6px}.unit{min-width:70px}.unit b{font-size:31px}.unit small{font-size:11px}.rsvp{font-size:18px}}
+
+/* ---------- Animaciones (solo si la persona no pidió reducir movimiento) ---------- */
+@media (prefers-reduced-motion:no-preference){
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .reveal.zoom{transform:scale(.94)}
+.js .reveal.in{opacity:1;transform:none}
+.corner{transform-origin:0 0;animation:sway 7s ease-in-out infinite alternate}
+.corner.right{animation-delay:-3.5s}
+.branch{animation:sway 8s ease-in-out infinite alternate}.branch.right{animation-delay:-4s}
+@keyframes sway{from{rotate:-1.6deg}to{rotate:1.6deg}}
+.cap{animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.music:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid #d4a64a;pointer-events:none;animation:ring 2.4s ease-out infinite}
+.music.playing:after{animation:none;opacity:0}
+@keyframes ring{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.32);opacity:0}}
+.music.playing{animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{scale:1}50%{scale:1.035}}
+.calendar{transform-origin:50% 0;animation:swing 5s ease-in-out infinite alternate}
+@keyframes swing{from{rotate:-2deg}to{rotate:2deg}}
+.unit b.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.btn{transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px #8f475f50}.btn:active{transform:scale(.97)}
+.petals{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petal{position:absolute;top:-24px;width:12px;height:10px;border-radius:150% 0 150% 0;background:linear-gradient(135deg,#fbd3dd,#ee9fb6);opacity:.75;animation:fall var(--t) linear var(--delay) infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),1150px) rotate(var(--r))}}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="petalShine" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".55" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -128,7 +155,27 @@ function stopWaiting(){unlockEvents.forEach(ev=>document.removeEventListener(ev,
 audio.play().catch(()=>unlockEvents.forEach(ev=>document.addEventListener(ev,onFirstInteraction,{capture:true,passive:true})));
 /* En iPhone, iPad y Mac se abre el archivo .ics (Calendario de Apple); en el resto, Google Calendar */
 if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)){const c=document.getElementById('calBtn');c.href='assets/graduacion-ximena.ics';c.removeAttribute('target');document.querySelector('.cal-alt').hidden=true}
+
+/* ---------- Animaciones ---------- */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calm){
+  // contenido que aparece suavemente al bajar, con un pequeño escalonado por sección
+  document.querySelectorAll('section .wrap, footer .wrap').forEach(w=>{
+    [...w.children].forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--d',Math.min(i*0.12,0.72)+'s')});
+  });
+  document.querySelectorAll('.gallery img, .portrait').forEach((el,i)=>{el.classList.add('reveal','zoom');el.style.setProperty('--d',(i%2)*0.15+'s')});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // al terminar de aparecer se quita la clase para no interferir con otras transiciones (p. ej. botones)
+  document.addEventListener('transitionend',e=>{const el=e.target;if(e.propertyName==='opacity'&&el.classList.contains('in')){el.classList.remove('reveal','zoom','in');el.style.removeProperty('--d')}});
+  // unos pocos pétalos cayendo en la portada
+  const box=document.createElement('div');box.className='petals';box.setAttribute('aria-hidden','true');
+  for(let i=0;i<8;i++){const pe=document.createElement('span');pe.className='petal';
+    pe.style.cssText=`left:${5+Math.random()*90}%;--t:${10+Math.random()*8}s;--delay:${-Math.random()*16}s;--dx:${(Math.random()*120-60).toFixed(0)}px;--r:${(Math.random()*540+180).toFixed(0)}deg;scale:${(0.7+Math.random()*0.7).toFixed(2)}`;
+    box.appendChild(pe)}
+  document.querySelector('.hero').prepend(box);
+}
 const end=new Date('2026-12-16T17:00:00-04:00').getTime();
 const timer=setInterval(tick,1000);
-function tick(){let t=Math.max(0,end-Date.now());if(!t){clearInterval(timer);document.getElementById('countTitle').textContent=Date.now()-end<864e5?'¡Hoy es el gran día!':'¡Lo logramos!';document.getElementById('count').innerHTML='<p class="message" style="margin:0">Gracias por acompañarme en este momento tan especial 🎓✨</p>';return}let v={days:Math.floor(t/86400000),hours:Math.floor(t%86400000/3600000),mins:Math.floor(t%3600000/60000),secs:Math.floor(t%60000/1000)};Object.entries(v).forEach(([k,n])=>document.getElementById(k).textContent=String(n).padStart(2,'0'))}tick();
+function tick(){let t=Math.max(0,end-Date.now());if(!t){clearInterval(timer);document.getElementById('countTitle').textContent=Date.now()-end<864e5?'¡Hoy es el gran día!':'¡Lo logramos!';document.getElementById('count').innerHTML='<p class="message" style="margin:0">Gracias por acompañarme en este momento tan especial 🎓✨</p>';return}let v={days:Math.floor(t/86400000),hours:Math.floor(t%86400000/3600000),mins:Math.floor(t%3600000/60000),secs:Math.floor(t%60000/1000)};Object.entries(v).forEach(([k,n])=>{const el=document.getElementById(k),t=String(n).padStart(2,'0');if(el.textContent!==t){el.textContent=t;if(!calm&&el.textContent.length){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}})}tick();
 </script></body></html>
