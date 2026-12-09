@@ -43,20 +43,29 @@ footer{padding:55px 20px;background:#f7e5e5}
 <svg class="flower left" viewBox="0 0 150 190" aria-hidden="true"><g fill="#e9a6b5" stroke="#c58d65" stroke-width="1.5"><path d="M60 65C5 5 5 75 60 80C5 120 55 135 75 87C95 145 140 115 90 80C145 60 115 20 78 62C85 5 45 5 60 65Z"/><circle cx="75" cy="78" r="13" fill="#d9a84e"/></g><path d="M76 90Q35 125 22 180M78 108Q110 130 125 165" fill="none" stroke="#a88a56" stroke-width="4"/></svg>
 <svg class="flower right" viewBox="0 0 150 190" aria-hidden="true"><g fill="#e9a6b5" stroke="#c58d65" stroke-width="1.5"><path d="M60 65C5 5 5 75 60 80C5 120 55 135 75 87C95 145 140 115 90 80C145 60 115 20 78 62C85 5 45 5 60 65Z"/><circle cx="75" cy="78" r="13" fill="#d9a84e"/></g><path d="M76 90Q35 125 22 180M78 108Q110 130 125 165" fill="none" stroke="#a88a56" stroke-width="4"/></svg>
 <div class="wrap"><div class="kicker">Una fecha para recordar</div><h1>Mi graduación</h1><div class="rule"></div>
-<button class="music" id="musicBtn" aria-label="Reproducir música">▶</button><div class="music-caption">Dale play a la canción</div>
+<button class="music" id="musicBtn" aria-label="Reproducir música" aria-pressed="false">▶</button><div class="music-caption" id="musicCaption">Dale play a la canción</div>
 <svg class="cap" viewBox="0 0 360 230" aria-label="Birrete rosa"><path d="M18 92L180 15L342 92L180 169Z" fill="#ed9bb6" stroke="#c89a43" stroke-width="5"/><path d="M105 135Q180 175 255 135L245 208Q180 240 115 208Z" fill="#e58aa8" stroke="#c89a43" stroke-width="4"/><path d="M342 92V178" stroke="#c89a43" stroke-width="5"/><circle cx="342" cy="180" r="9" fill="#d7aa54"/><path d="M342 188q-18 20-10 35m10-35q15 20 7 36" stroke="#c89a43" stroke-width="4" fill="none"/></svg>
 <div class="script">Ximena</div><div class="name-sub">MEDINA MOBO</div><div class="promo">PROMOCIÓN 2026</div><p>Unidad Educativa 13 de Abril</p><a class="btn" href="#mensaje">Desliza para continuar ↓</a>
 </div></section>
 <section id="mensaje"><div class="wrap"><div class="kicker">Un logro, muchos recuerdos</div><h2>Con gratitud en mi corazón</h2><div class="message">Hoy celebro el cierre de una etapa llena de aprendizajes, esfuerzos y momentos inolvidables. Gracias a quienes me acompañaron, me apoyaron y formaron parte de este camino. Será un honor contar con tu presencia y compartir contigo esta alegría tan especial.</div><div class="seal">✧ 🎓 ✧</div><div class="doodles">♧　♧　♧</div></div></section>
-<section><div class="wrap"><div class="kicker">Mi recuerdo especial</div><h2>Este logro es mío</h2><img class="portrait" src="assets/foto-ximena.png" alt="Ximena con su birrete de graduación"></div></section>
-<section><div class="wrap"><div class="kicker">Personas que hicieron especial esta etapa</div><h2>Recuerdos de promoción</h2><div class="gallery"><img src="assets/foto-promocion-1.jpg" alt="Fotografía grupal de la promoción"><img src="assets/foto-promocion-2.jpg" alt="Fotografía de compañeros"></div></div></section>
+<section><div class="wrap"><div class="kicker">Mi recuerdo especial</div><h2>Este logro es mío</h2><img class="portrait" src="assets/foto-ximena.jpg" width="1041" height="1510" loading="lazy" decoding="async" alt="Ximena con su birrete y toga de graduación"></div></section>
+<section><div class="wrap"><div class="kicker">Personas que hicieron especial esta etapa</div><h2>Recuerdos de promoción</h2><div class="gallery"><img src="assets/foto-promocion-1.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="Fotografía grupal de la promoción con sus maestros"><img src="assets/foto-promocion-2.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="Compañeros de promoción vestidos de rosa junto a la piscina"></div></div></section>
 <section><div class="wrap"><h2>Faltan</h2><div class="count"><div class="unit"><b id="days">--</b><small>DÍAS</small></div><div class="unit"><b id="hours">--</b><small>HORAS</small></div><div class="unit"><b id="mins">--</b><small>MINUTOS</small></div><div class="unit"><b id="secs">--</b><small>SEGUNDOS</small></div></div><div class="date-card"><div class="date-words">SEPARA<br>ESTA<br>FECHA</div><div class="calendar">16<br>12<br>26</div></div></div></section>
 <section><div class="wrap"><h2>Celebración</h2><div class="event"><div><strong>Lugar:</strong><p>Salón de Eventos Carola</p><strong>Fecha:</strong><p>16 de diciembre de 2026</p><strong>Hora:</strong><p>5:00 p. m.</p></div><div class="event-art">🎓 ✨</div></div><h2>Asistencia</h2><p>Agradezco confirmar tu asistencia.</p><a class="btn" href="https://wa.me/59178659586?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20graduaci%C3%B3n%20de%20Ximena.">☏ Confirmar aquí</a></div></section>
 <footer><div class="wrap"><div class="script">¡Te espero!</div><div class="promo">XIMENA · PROMOCIÓN 2026</div></div></footer>
-<audio id="bgMusic" loop preload="none"><source src="amigos-enanitos-verdes.mp3" type="audio/mpeg"></audio>
+<audio id="bgMusic" loop preload="auto"><source src="assets/cancion.m4a" type="audio/mp4"></audio>
 <script>
-const audio=document.getElementById('bgMusic'),btn=document.getElementById('musicBtn');
-btn.addEventListener('click',async()=>{try{if(audio.paused){await audio.play();btn.textContent='Ⅱ'}else{audio.pause();btn.textContent='▶'}}catch(e){alert('Para escuchar la canción, coloca el archivo amigos-enanitos-verdes.mp3 junto a index.html. El navegador necesita que pulses Play para comenzar.') }});
+const audio=document.getElementById('bgMusic'),btn=document.getElementById('musicBtn'),cap=document.getElementById('musicCaption');
+let userPaused=false;
+function syncUI(){const on=!audio.paused;btn.textContent=on?'Ⅱ':'▶';btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Pausar música':'Reproducir música');cap.textContent=on?'♪ Sonando…':'Dale play a la canción'}
+audio.addEventListener('play',()=>{syncUI();stopWaiting()});audio.addEventListener('pause',syncUI);
+audio.addEventListener('error',()=>{cap.textContent='No se pudo cargar la canción'},true);
+btn.addEventListener('click',()=>{if(audio.paused){userPaused=false;audio.play().catch(()=>{})}else{userPaused=true;audio.pause()}});
+/* Los navegadores bloquean el sonido automático: se intenta al entrar y, si no se permite, arranca con el primer toque o tecla */
+const unlockEvents=['pointerdown','touchend','keydown'];
+function onFirstInteraction(e){if(e.target.closest&&e.target.closest('#musicBtn'))return;if(audio.paused&&!userPaused)audio.play().catch(()=>{})}
+function stopWaiting(){unlockEvents.forEach(ev=>document.removeEventListener(ev,onFirstInteraction,true))}
+audio.play().catch(()=>unlockEvents.forEach(ev=>document.addEventListener(ev,onFirstInteraction,{capture:true,passive:true})));
 const end=new Date('2026-12-16T17:00:00-04:00').getTime();
 function tick(){let t=Math.max(0,end-Date.now()),v={days:Math.floor(t/86400000),hours:Math.floor(t%86400000/3600000),mins:Math.floor(t%3600000/60000),secs:Math.floor(t%60000/1000)};Object.entries(v).forEach(([k,n])=>document.getElementById(k).textContent=String(n).padStart(2,'0'))}tick();setInterval(tick,1000);
 </script></body></html>
