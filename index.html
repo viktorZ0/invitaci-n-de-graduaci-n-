@@ -113,6 +113,7 @@ footer .script{font-size:clamp(60px,17vw,96px);margin-top:0}
 .stepper output{min-width:34px;text-align:center;font:600 30px "Playfair Display",Georgia,serif;color:#6f3b4b}
 .stepper small{font:italic 500 15px "Playfair Display",Georgia,serif;color:var(--ink)}
 .field.hide{display:none}
+.hint{margin:8px 0 0;font:italic 500 14px "Playfair Display",Georgia,serif;color:#93596a}
 .err{display:none;margin:6px 0 0;font:italic 600 14px "Playfair Display",Georgia,serif;color:#a3264b}
 .field.invalid .err{display:block}.field.invalid input{border-bottom-color:#a3264b}
 .rsvp-card .send{position:relative;z-index:1;width:100%;justify-content:center;margin:4px 0 0}
@@ -178,7 +179,7 @@ footer .script{font-size:clamp(60px,17vw,96px);margin-top:0}
 <form id="rsvpForm" novalidate>
 <div class="field" id="fName"><label for="rName">Tu nombre</label><input type="text" id="rName" name="nombre" autocomplete="name" placeholder="Nombre y apellido" maxlength="80" required><p class="err">Por favor escribe tu nombre</p></div>
 <div class="field"><span class="lbl" id="lblGo">¿Asistirás?</span><div class="choices" role="radiogroup" aria-labelledby="lblGo"><input type="radio" name="asiste" id="goYes" value="Sí" checked><label for="goYes">¡Sí, ahí estaré! 🎉</label><input type="radio" name="asiste" id="goNo" value="No"><label for="goNo">No podré ir 😢</label></div></div>
-<div class="field" id="fPeople"><span class="lbl" id="lblPeople">¿Cuántas personas?</span><div class="stepper" aria-labelledby="lblPeople"><button type="button" id="minus" aria-label="Menos personas">−</button><output id="people" aria-live="polite">1</output><button type="button" id="plus" aria-label="Más personas">+</button><small id="peopleTxt">persona</small></div></div>
+<div class="field" id="fPeople"><span class="lbl" id="lblPeople">¿Cuántas personas?</span><div class="stepper" aria-labelledby="lblPeople"><button type="button" id="minus" aria-label="Menos personas">−</button><output id="people" aria-live="polite">1</output><button type="button" id="plus" aria-label="Más personas">+</button><small id="peopleTxt">persona</small></div><p class="hint">Máximo 2 personas por invitación</p></div>
 <div class="field"><label for="rMsg">Un mensaje para Ximena</label><textarea id="rMsg" name="mensaje" maxlength="400" placeholder="Opcional 💌"></textarea></div>
 <button class="btn send" type="submit" id="sendBtn">Enviar confirmación</button><p class="err" id="sendErr" role="alert" style="text-align:center">No se pudo enviar. Revisa tu conexión o confírmame por WhatsApp.</p>
 </form>
@@ -241,9 +242,9 @@ if(!calm){
 const SHEETS_URL='';
 (()=>{const f=document.getElementById('rsvpForm'),card=document.getElementById('rsvpCard'),name=document.getElementById('rName'),
  out=document.getElementById('people'),minus=document.getElementById('minus'),plus=document.getElementById('plus'),txt=document.getElementById('peopleTxt'),
- fPeople=document.getElementById('fPeople'),send=document.getElementById('sendBtn');let n=1;
- const paint=()=>{out.textContent=n;txt.textContent=n===1?'persona':'personas';minus.disabled=n<=1;plus.disabled=n>=10};paint();
- minus.onclick=()=>{if(n>1){n--;paint()}};plus.onclick=()=>{if(n<10){n++;paint()}};
+ fPeople=document.getElementById('fPeople'),send=document.getElementById('sendBtn');let n=1;const MAX_P=2;
+ const paint=()=>{out.textContent=n;txt.textContent=n===1?'persona':'personas';minus.disabled=n<=1;plus.disabled=n>=MAX_P};paint();
+ minus.onclick=()=>{if(n>1){n--;paint()}};plus.onclick=()=>{if(n<MAX_P){n++;paint()}};
  f.asiste.forEach(r=>r.addEventListener('change',()=>fPeople.classList.toggle('hide',f.asiste.value==='No')));
  name.addEventListener('input',()=>document.getElementById('fName').classList.remove('invalid'));
  f.addEventListener('submit',async e=>{e.preventDefault();
