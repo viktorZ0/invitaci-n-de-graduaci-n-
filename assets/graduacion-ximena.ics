@@ -4,14 +4,14 @@ PRODID:-//Invitacion Ximena//ES
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:graduacion-ximena-2026@viktorz0.github.io
+UID:graduacion-ximena-2026@graduacion-ximena-medina.netlify.app
 DTSTAMP:20261209T000000Z
 DTSTART:20261216T210000Z
 DTEND:20261217T070000Z
 SUMMARY:Graduación de Ximena Medina Mobo 🎓
 DESCRIPTION:Promoción 2026 · Unidad Educativa 13 de Abril.\nCómo llegar:
-  https://maps.app.goo.gl/FivrfvVjLdRzfM5J9\nInvitación: https://viktorz0.
- github.io/invitaci-n-de-graduaci-n-/
+  https://maps.app.goo.gl/FivrfvVjLdRzfM5J9\nInvitación: https://graduacio
+ n-ximena-medina.netlify.app/
 LOCATION:Salón de Eventos Carola
 URL:https://maps.app.goo.gl/FivrfvVjLdRzfM5J9
 BEGIN:VALARM
