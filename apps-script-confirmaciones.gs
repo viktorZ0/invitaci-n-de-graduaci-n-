@@ -61,3 +61,43 @@ function limpiar_(valor, max) {
   const texto = String(valor || '').trim().slice(0, max);
   return /^[=+\-@]/.test(texto) ? "'" + texto : texto;
 }
+
+/**
+ * Ejecutar UNA vez desde el editor (▶ Ejecutar → darFormato).
+ * Bordes, filas alternadas en rosa y blanco, encabezados centrados y mensaje en varias líneas.
+ * El formato se aplica a las primeras 300 filas, así las confirmaciones nuevas ya llegan con él.
+ */
+function darFormato() {
+  const hoja = obtenerHoja_();
+  const FILAS = 300;
+  const tabla = hoja.getRange(1, 1, FILAS, 5);
+
+  hoja.getBandings().forEach(function (b) { b.remove(); });
+  tabla.applyRowBanding(SpreadsheetApp.BandingTheme.PINK, true, false);
+  tabla.setBorder(true, true, true, true, true, true, '#c98a9c', SpreadsheetApp.BorderStyle.SOLID);
+
+  hoja.getRange(1, 1, 1, 5)
+    .setFontWeight('bold').setFontColor('#ffffff').setBackground('#b05876')
+    .setHorizontalAlignment('center').setVerticalAlignment('middle')
+    .setBorder(true, true, true, true, true, true, '#814d5d', SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
+  hoja.setRowHeight(1, 34);
+
+  hoja.getRange(2, 1, FILAS - 1, 5).setVerticalAlignment('middle');
+  hoja.getRange(2, 1, FILAS - 1, 1).setNumberFormat('dd/mm/yyyy hh:mm');
+  hoja.getRange(2, 3, FILAS - 1, 2).setHorizontalAlignment('center');
+  hoja.getRange(2, 5, FILAS - 1, 1).setWrap(true);
+
+  hoja.setColumnWidth(1, 140);
+  hoja.setColumnWidth(2, 220);
+  hoja.setColumnWidth(3, 90);
+  hoja.setColumnWidth(4, 90);
+  hoja.setColumnWidth(5, 340);
+
+  hoja.getRange('G1:G2')
+    .setHorizontalAlignment('center').setVerticalAlignment('middle')
+    .setBorder(true, true, true, true, true, true, '#814d5d', SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
+  hoja.getRange('G1').setBackground('#b05876').setFontColor('#ffffff').setWrap(true);
+  hoja.getRange('G2').setBackground('#fbe3ea').setFontColor('#6f3b4b');
+  hoja.setColumnWidth(7, 170);
+  hoja.setRowHeight(2, 40);
+}
