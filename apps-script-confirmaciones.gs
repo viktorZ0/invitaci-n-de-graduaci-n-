@@ -51,7 +51,7 @@ function obtenerHoja_() {
     hoja.setColumnWidth(2, 200);
     hoja.setColumnWidth(5, 320);
     hoja.getRange('G1').setValue('Total de personas que asisten').setFontWeight('bold');
-    hoja.getRange('G2').setFormula('=SUM(D2:D)').setFontWeight('bold').setFontSize(14);
+    hoja.getRange('H1').setFormula('=SUM(D2:D)').setFontWeight('bold').setFontSize(14);
   }
   return hoja;
 }
@@ -93,11 +93,14 @@ function darFormato() {
   hoja.setColumnWidth(4, 90);
   hoja.setColumnWidth(5, 340);
 
-  hoja.getRange('G1:G2')
-    .setHorizontalAlignment('center').setVerticalAlignment('middle')
+  hoja.getRange('G2').clearContent().clearFormat();
+  hoja.getRange('G1').setValue('Total de personas que asisten');
+  hoja.getRange('H1').setFormula('=SUM(D2:D)');
+  hoja.getRange('G1:H1')
+    .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle')
     .setBorder(true, true, true, true, true, true, '#814d5d', SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
   hoja.getRange('G1').setBackground('#b05876').setFontColor('#ffffff').setWrap(true);
-  hoja.getRange('G2').setBackground('#fbe3ea').setFontColor('#6f3b4b');
+  hoja.getRange('H1').setBackground('#fbe3ea').setFontColor('#6f3b4b').setFontSize(16);
   hoja.setColumnWidth(7, 170);
-  hoja.setRowHeight(2, 40);
+  hoja.setColumnWidth(8, 80);
 }
